@@ -1,5 +1,7 @@
 # Final engineered prompt (used to build the churn decision-support app)
 
+This is the consolidated version of the prompt, after refinement. It is what a single prompt needs to say to reproduce the app deployed at https://abhinavtelecomchurn.streamlit.app
+
 ## Role
 You are a senior data scientist and Streamlit developer building a decision-support tool
 for a telecom retention manager who is NOT technical.
@@ -42,3 +44,10 @@ Write a single-file Streamlit app (app.py) with four tabs:
 ## Quality checks
 - Reproduce the mid-term numbers (AUC about 0.85, lift about 2.8x) before building the UI.
 - Test the app end-to-end with the example customers and with an uploaded CSV before deployment.
+
+## Refinements made while iterating (what changed from the first version)
+- Added calibration (isotonic, on out-of-fold training predictions) after noticing that class-weighted scores were not true probabilities.
+- Raised the default cost per contact from $10 to $60 after the first campaign planner implied contacting 79% of customers, which is unrealistic.
+- Made the campaign inputs (cost, customer value, offer success rate) editable and labelled them as assumptions, not facts from the data.
+- Added example customers (high-risk and loyal) so the app can be demonstrated in seconds.
+- Confirmed the engineered features (add-on count, average monthly spend) did not change AUC (about 0.85 either way), and kept them because they were part of the mid-term plan.
